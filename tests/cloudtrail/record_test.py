@@ -155,3 +155,10 @@ def test_should_fix_cors():
            'PutBucketCORS'
     assert Record('s3', "DeleteBucketCors")._event_name_to_iam_action() == \
            'PutBucketCORS'
+
+
+def test_should_map_s3_replication_changes_to_put_replication_configuration():
+    assert Record('s3.amazonaws.com', "PutBucketReplication")._event_name_to_iam_action() == \
+           'PutReplicationConfiguration'
+    assert Record('s3.amazonaws.com', "DeleteBucketReplication")._event_name_to_iam_action() == \
+           'PutReplicationConfiguration'
