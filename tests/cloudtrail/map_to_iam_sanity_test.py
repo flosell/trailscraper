@@ -35,7 +35,6 @@ UNDOCUMENTED = {
     "resource-groups:UpdateGroup",
     "resource-groups:UpdateGroupQuery",
     "s3:DeleteObjectTagging",
-    "s3:DeleteReplicationConfiguration",
     "s3:GetAnalyticsConfiguration",
     "s3:GetEncryptionConfiguration",
     "s3:GetInventoryConfiguration",
