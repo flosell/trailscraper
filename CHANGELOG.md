@@ -5,6 +5,12 @@ This changelog contains a loose collection of changes in every release including
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 
 
+## 0.10.1
+
+### Fixed
+
+* `PutBucketReplication` and `DeleteBucketReplication` now map to `s3:PutReplicationConfiguration` instead of the non-existent `s3:DeleteReplicationConfiguration`
+
 ## 0.10.0
 
 ### Added

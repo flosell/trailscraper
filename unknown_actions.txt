@@ -561,7 +561,6 @@ route53:GetHostedZoneLimit
 route53:GetReusableDelegationSetLimit
 route53domains:CheckDomainTransferability
 runtime:InvokeEndpoint
-s3:DeleteReplicationConfiguration
 s3:SelectObjectContent
 sagemaker:CreateNotebookInstanceLifecycleConfig
 sagemaker:DeleteNotebookInstanceLifecycleConfig
