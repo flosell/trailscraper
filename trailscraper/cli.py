@@ -2,6 +2,7 @@
 import json
 import logging
 import os
+import sys
 import time
 
 import click
@@ -106,7 +107,7 @@ def select(log_dir, filter_assumed_role_arn, use_cloudtrail_api, from_s, to_s):
 @click.command("generate")
 def generate():
     """Generates a policy that allows the events passed in through STDIN"""
-    stdin = click.get_text_stream('stdin')
+    stdin = sys.stdin
     records = parse_records(json.load(stdin)['Records'])
 
     policy = policy_generator.generate_policy(records)
@@ -118,7 +119,7 @@ def generate():
               help='Only guess actions with the given prefix, e.g. Describe (can be passed multiple times)')
 def guess(only):
     """Extend a policy passed in through STDIN by guessing related actions"""
-    stdin = click.get_text_stream('stdin')
+    stdin = sys.stdin
     policy = parse_policy_document(stdin)
 
     allowed_prefixes = [s.title() for s in only]

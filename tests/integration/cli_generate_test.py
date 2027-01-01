@@ -8,7 +8,8 @@ from trailscraper import cli
 
 def test_should_output_an_iam_policy_for_a_set_of_cloudtrail_records_input_from_stdin():
     runner = CliRunner()
-    records = open(cloudtrail_data("111111111111_CloudTrail_eu-central-1_20171211T1505Z_A6kvhMoVeCsc7v8U.json")).read()
+    with open(cloudtrail_data("111111111111_CloudTrail_eu-central-1_20171211T1505Z_A6kvhMoVeCsc7v8U.json")) as f:
+        records = f.read()
     result = runner.invoke(cli.root_group, args=["generate"], input=records)
     assert result.exit_code == 0
     assert json.loads(result.output) == json.loads('''\
