@@ -4,7 +4,6 @@ import os
 
 import re
 
-import six
 from toolz import pipe
 from toolz.curried import groupby as groupbyz
 from toolz.curried import map as mapz
@@ -167,7 +166,7 @@ def _parse_statements(json_data):
 
 def parse_policy_document(stream):
     """Parse a stream of JSON data to a PolicyDocument object"""
-    if isinstance(stream, six.string_types):
+    if isinstance(stream, str):
         json_dict = json.loads(stream)
     else:
         json_dict = json.load(stream)
