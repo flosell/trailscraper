@@ -44,9 +44,13 @@ jobs:
         run: ./go smoketest-docker
   all-tests-green: # to match in branch protection rules that don't work for matrix jobs
     needs: check-and-test
+    if: always() # otherwise this job is skipped when tests fail, and GitHub treats a skipped required check as passed
     runs-on: ubuntu-24.04
     steps:
-      - run: echo "Dummy, to have a branch condition"
+      - name: Fail unless all tests passed
+        run: test "$TEST_RESULT" = "success"
+        env:
+          TEST_RESULT: ${{ needs.check-and-test.result }}
   codeql-analyse:
     permissions:
       security-events: write
